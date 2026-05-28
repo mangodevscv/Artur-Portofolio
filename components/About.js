@@ -1,153 +1,168 @@
 'use client'
 
-import { useLang } from '@/contexts/LanguageContext'
-
-const content = {
-  pt: {
-    label: '// 01 sobre mim',
-    heading1: 'Construo soluções',
-    heading2: 'que fazem diferença',
-    p1: 'Engenheiro de Sistemas Informáticos com sólida experiência desde 2017 em suporte técnico, desenvolvimento de aplicações e administração de sistemas.',
-    p2: 'Possuo forte conhecimento em DevOps, segurança da informação e metodologias ágeis. Focado em resultados, sou altamente adaptável a mudanças tecnológicas, com excelente capacidade de resolução de problemas e trabalho em equipa.',
-    stats: [
-      { number: '8+', label: 'Anos de Experiência' },
-      { number: '3+', label: 'Empresas' },
-      { number: '10+', label: 'Tecnologias' },
-      { number: '∞', label: 'Curiosidade' },
-    ],
-    softLabel: 'COMPETÊNCIAS COMPORTAMENTAIS',
-    softSkills: ['Análise crítica', 'Proatividade', 'Autonomia', 'Gestão de tempo', 'Resiliência', 'Espírito de equipa', 'Aprendizagem contínua'],
-  },
-  en: {
-    label: '// 01 about me',
-    heading1: 'I build solutions',
-    heading2: 'that make a difference',
-    p1: 'Computer Systems Engineer with solid experience since 2017 in technical support, application development and system administration.',
-    p2: 'I have strong knowledge in DevOps, information security and agile methodologies. Results-oriented, highly adaptable to technological changes, with excellent problem-solving and teamwork skills.',
-    stats: [
-      { number: '8+', label: 'Years of Experience' },
-      { number: '3+', label: 'Companies' },
-      { number: '10+', label: 'Technologies' },
-      { number: '∞', label: 'Curiosity' },
-    ],
-    softLabel: 'SOFT SKILLS',
-    softSkills: ['Critical thinking', 'Proactivity', 'Autonomy', 'Time management', 'Resilience', 'Team spirit', 'Continuous learning'],
-  },
-}
-
 export default function About() {
-  const { lang } = useLang()
-  const t = content[lang]
-
   return (
-    <section
-      id="sobre"
-      style={{
-        padding: '120px 40px',
-        maxWidth: '1200px',
-        margin: '0 auto',
-      }}
-    >
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '100px', alignItems: 'start' }}>
-
+    <section id="about" className="section-pad">
+      <div className="about-grid">
         {/* Left */}
         <div className="reveal-left">
-          <span className="section-label">{t.label}</span>
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
-            fontWeight: '600',
-            lineHeight: 1.1,
-            color: 'var(--text-primary)',
-            marginTop: '16px',
-            marginBottom: '28px',
-            letterSpacing: '-0.02em',
-          }}>
-            {t.heading1}<br />
-            <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>{t.heading2}</span>
+          <span className="section-label">01 — Sobre</span>
+          <h2 className="section-title">
+            Engenharia que<br />
+            <span style={{ color: '#c8a96e' }}>resolve problemas</span><br />
+            reais
           </h2>
-
-          <p style={{
-            fontSize: '1rem', color: 'var(--text-secondary)',
-            lineHeight: 1.85, fontWeight: '300', marginBottom: '24px',
-          }}>
-            {t.p1}
+          <p className="about-text">
+            Engenheiro de Sistemas Informáticos com experiência desde 2017 em desenvolvimento
+            de aplicações, automação de processos, integração de sistemas e administração
+            de infraestrutura.
           </p>
-          <p style={{
-            fontSize: '1rem', color: 'var(--text-secondary)',
-            lineHeight: 1.85, fontWeight: '300', marginBottom: '40px',
-          }}>
-            {t.p2}
+          <p className="about-text" style={{ marginBottom: '28px' }}>
+            Perfil híbrido entre desenvolvimento de software, automação empresarial, DevOps e
+            infraestrutura — com experiência em ambientes corporativos críticos, incluindo
+            o setor bancário em Cabo Verde.
           </p>
-
-          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            {['Português', 'English'].map(l => (
-              <div key={l} style={{
-                padding: '8px 20px',
-                border: '1px solid var(--border-strong)',
-                borderRadius: '100px',
-                fontSize: '0.8rem',
-                color: 'var(--text-secondary)',
-                fontFamily: 'var(--font-mono)',
-                display: 'flex', alignItems: 'center', gap: '8px',
-              }}>
-                <span style={{ fontSize: '0.9rem' }}>{l === 'Português' ? '🇨🇻' : '🇬🇧'}</span>
-                {l}
-              </div>
+          <div className="about-badges">
+            {[
+              { icon: '📍', text: 'Cabo Verde' },
+              { icon: '🇵🇹', text: 'Português — Avançado' },
+              { icon: '🇬🇧', text: 'Inglês — Avançado' },
+              { icon: '🇫🇷', text: 'Francês — Básico' },
+            ].map((b) => (
+              <span key={b.text} className="about-badge">
+                {b.icon} {b.text}
+              </span>
             ))}
           </div>
         </div>
 
-        {/* Right — Stats */}
-        <div className="reveal-right">
-          <div style={{
-            display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px',
-          }}>
-            {t.stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className="card"
-                style={{
-                  padding: '32px 28px',
-                  transitionDelay: `${i * 0.1}s`,
-                }}
-              >
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '3rem',
-                  fontWeight: '700',
-                  color: 'var(--accent)',
-                  lineHeight: 1,
-                  marginBottom: '8px',
-                }}>
-                  {stat.number}
-                </div>
-                <div style={{
-                  fontSize: '0.8rem',
-                  color: 'var(--text-muted)',
-                  letterSpacing: '0.05em',
-                  fontWeight: '400',
-                }}>
-                  {stat.label}
-                </div>
+        {/* Right */}
+        <div className="reveal-right about-cards">
+          {[
+            {
+              icon: (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" strokeWidth="1.5">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <polyline points="8 21 12 17 16 21"/>
+                </svg>
+              ),
+              title: 'Desenvolvimento Full Stack',
+              desc: 'Next.js, React, Node.js, Laravel, C# ASP.NET — frontend e backend com foco em qualidade e performance.',
+            },
+            {
+              icon: (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" strokeWidth="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              ),
+              title: 'Automação & Integração',
+              desc: 'ProcessMaker, bots, REST APIs e workflows automatizados para ambientes empresariais críticos.',
+            },
+            {
+              icon: (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" strokeWidth="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.41 2 2 0 0 1 3.68 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              ),
+              title: 'DevOps & Infraestrutura',
+              desc: 'Docker, CI/CD, GitHub Actions, VPS, Windows Server e Ubuntu Server para ambientes de produção.',
+            },
+            {
+              icon: (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" strokeWidth="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              ),
+              title: 'Cibersegurança',
+              desc: 'Mestrando em Cibersegurança na Universidade do Mindelo, com foco em segurança aplicacional.',
+            },
+          ].map((item) => (
+            <div key={item.title} className="about-card" data-stagger>
+              <div style={{ marginTop: '1px', flexShrink: 0 }}>{item.icon}</div>
+              <div>
+                <h3 className="about-card-title">{item.title}</h3>
+                <p className="about-card-desc">{item.desc}</p>
               </div>
-            ))}
-          </div>
-
-          {/* Soft skills */}
-          <div className="card" style={{ marginTop: '20px', padding: '28px' }}>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', marginBottom: '16px' }}>
-              {t.softLabel}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {t.softSkills.map(s => (
-                <span key={s} className="skill-tag">{s}</span>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
-
       </div>
+
+      <style>{`
+        .about-grid {
+          display: flex;
+          flex-direction: column;
+          gap: 48px;
+        }
+        .about-text {
+          font-family: 'Inter', sans-serif;
+          font-size: 15px;
+          line-height: 1.8;
+          color: #8a8070;
+          margin: 0 0 16px;
+        }
+        .about-badges {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .about-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 5px 12px;
+          border: 1px solid rgba(200,169,110,0.2);
+          border-radius: 2px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          letter-spacing: 0.05em;
+          color: #a09070;
+          background: rgba(200,169,110,0.04);
+        }
+        .about-cards {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .about-card {
+          display: flex;
+          gap: 14px;
+          padding: 18px;
+          border: 1px solid rgba(200,169,110,0.12);
+          border-radius: 4px;
+          background: rgba(200,169,110,0.03);
+          transition: border-color 0.2s, background 0.2s;
+        }
+        .about-card:hover {
+          border-color: rgba(200,169,110,0.3);
+          background: rgba(200,169,110,0.06);
+        }
+        .about-card-title {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 12px;
+          font-weight: 700;
+          color: #d4c4a0;
+          margin: 0 0 5px;
+          letter-spacing: 0.04em;
+        }
+        .about-card-desc {
+          font-family: 'Inter', sans-serif;
+          font-size: 13px;
+          line-height: 1.6;
+          color: #706050;
+          margin: 0;
+        }
+        @media (min-width: 900px) {
+          .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: start;
+          }
+        }
+      `}</style>
     </section>
   )
 }

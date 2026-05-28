@@ -1,142 +1,128 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useLang } from '@/contexts/LanguageContext'
 
-const navLinks = {
-  pt: [
-    { href: '#sobre', label: 'Sobre' },
-    { href: '#experiencia', label: 'Experiência' },
-    { href: '#competencias', label: 'Competências' },
-    { href: '#formacao', label: 'Formação' },
-    { href: '#contacto', label: 'Contacto' },
-  ],
-  en: [
-    { href: '#sobre', label: 'About' },
-    { href: '#experiencia', label: 'Experience' },
-    { href: '#competencias', label: 'Skills' },
-    { href: '#formacao', label: 'Education' },
-    { href: '#contacto', label: 'Contact' },
-  ],
-}
-
-const cta = { pt: 'Contactar', en: 'Contact' }
+const links = [
+  { href: '#home', label: 'Início' },
+  { href: '#about', label: 'Sobre' },
+  { href: '#experience', label: 'Experiência' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#education', label: 'Formação' },
+  { href: '#contact', label: 'Contacto' },
+]
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const { lang, toggle } = useLang()
-  const links = navLinks[lang]
+  const [active, setActive] = useState('#home')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return (
-    <nav
-      style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-        padding: '20px 40px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: scrolled ? 'rgba(10, 10, 15, 0.92)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(200, 169, 110, 0.1)' : 'none',
-        transition: 'all 0.4s ease',
-      }}
-    >
-      {/* Logo */}
-      <a
-        href="#"
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '1.1rem',
-          fontStyle: 'italic',
-          color: 'var(--accent)',
-          textDecoration: 'none',
-          letterSpacing: '0.02em',
-        }}
-      >
-        AP
-      </a>
+  const handleLink = (href) => {
+    setActive(href)
+    setMenuOpen(false)
+  }
 
-      {/* Desktop links */}
-      <div style={{ display: 'flex', gap: '36px', alignItems: 'center' }} className="hidden md:flex">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} className="nav-link" style={{ textDecoration: 'none' }}>
-            {link.label}
+  return (
+    <>
+      <nav style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+        padding: scrolled ? '10px 20px' : '18px 20px',
+        background: scrolled || menuOpen ? 'rgba(13,12,10,0.96)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(200,169,110,0.1)' : '1px solid transparent',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        transition: 'all 0.3s',
+      }}>
+        {/* Logo */}
+        <a href="#home" onClick={() => handleLink('#home')} style={{
+          fontFamily: "'Playfair Display', serif",
+          fontSize: '18px', fontWeight: 700,
+          color: '#f0ece4', textDecoration: 'none',
+        }}>
+          A<span style={{ color: '#c8a96e' }}>.</span>Pina
+        </a>
+
+        {/* Desktop links — hidden on mobile */}
+        <div className="nav-desktop" style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
+          {links.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => handleLink(l.href)} style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '11px', letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: active === l.href ? '#c8a96e' : '#604a30',
+              textDecoration: 'none', transition: 'color 0.2s',
+            }}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Hamburger — shown on mobile */}
+        <button
+          className="nav-hamburger"
+          onClick={() => setMenuOpen(!menuOpen)}
+          style={{
+            background: 'none', border: '1px solid rgba(200,169,110,0.25)',
+            borderRadius: '2px', padding: '8px 10px',
+            cursor: 'pointer', display: 'flex', flexDirection: 'column',
+            gap: '4px', alignItems: 'center',
+          }}
+        >
+          {[0, 1, 2].map((i) => (
+            <span key={i} style={{
+              display: 'block', width: '18px', height: '1.5px',
+              background: '#c8a96e',
+              transform: menuOpen
+                ? i === 0 ? 'rotate(45deg) translate(4px, 4px)'
+                  : i === 1 ? 'scaleX(0)'
+                    : 'rotate(-45deg) translate(4px, -4px)'
+                : 'none',
+              transition: 'transform 0.25s',
+            }} />
+          ))}
+        </button>
+      </nav>
+
+      {/* Mobile drawer */}
+      <div style={{
+        position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+        zIndex: 99,
+        background: 'rgba(13,12,10,0.97)',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center', gap: '8px',
+        transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
+        transition: 'transform 0.35s ease',
+      }}>
+        {links.map((l, i) => (
+          <a key={l.href} href={l.href} onClick={() => handleLink(l.href)} style={{
+            fontFamily: "'Playfair Display', serif",
+            fontSize: '28px', fontWeight: 700,
+            color: active === l.href ? '#c8a96e' : '#f0ece4',
+            textDecoration: 'none',
+            padding: '12px 24px',
+            transition: 'color 0.2s',
+            opacity: menuOpen ? 1 : 0,
+            transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
+            transitionDelay: `${i * 0.06}s`,
+          }}>
+            {l.label}
           </a>
         ))}
       </div>
 
-      {/* Right side: lang toggle + CTA */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        {/* Language toggle */}
-        <button
-          onClick={toggle}
-          style={{
-            background: 'none', border: '1px solid var(--border-strong)',
-            borderRadius: '100px', padding: '5px 12px',
-            cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px',
-            fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.1em',
-          }}
-        >
-          <span style={{ color: lang === 'pt' ? 'var(--accent)' : 'var(--text-muted)', transition: 'color 0.2s' }}>PT</span>
-          <span style={{ color: 'var(--border-strong)' }}>/</span>
-          <span style={{ color: lang === 'en' ? 'var(--accent)' : 'var(--text-muted)', transition: 'color 0.2s' }}>EN</span>
-        </button>
-
-        <a
-          href="mailto:arturbaessa18@gmail.com"
-          className="btn-glow hidden md:inline-flex"
-          style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-        >
-          <span>{cta[lang]}</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </a>
-
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)' }}
-        >
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-            {menuOpen ? (
-              <path d="M4 4L18 18M18 4L4 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            ) : (
-              <>
-                <line x1="3" y1="7" x2="19" y2="7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <line x1="3" y1="11" x2="19" y2="11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <line x1="3" y1="15" x2="19" y2="15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-              </>
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div style={{
-          position: 'fixed', top: '70px', left: 0, right: 0,
-          background: 'rgba(10, 10, 15, 0.98)', backdropFilter: 'blur(20px)',
-          padding: '30px 40px', borderBottom: '1px solid var(--border)',
-          display: 'flex', flexDirection: 'column', gap: '24px',
-        }}>
-          {links.map((link) => (
-            <a
-              key={link.href} href={link.href} className="nav-link"
-              style={{ textDecoration: 'none', fontSize: '0.9rem' }}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
-    </nav>
+      <style>{`
+        .nav-hamburger { display: flex; }
+        .nav-desktop { display: none; }
+        @media (min-width: 768px) {
+          .nav-hamburger { display: none; }
+          .nav-desktop { display: flex; }
+        }
+      `}</style>
+    </>
   )
 }

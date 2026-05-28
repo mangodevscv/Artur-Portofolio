@@ -1,289 +1,467 @@
 'use client'
 
-import { useLang } from '@/contexts/LanguageContext'
-
-const text = {
-  pt: {
-    location: 'Cabo Verde · Praia',
-    role: 'Engenheiro de Sistemas Informáticos',
-    desc: 'Especialista em desenvolvimento web, DevOps e automação de processos. Com experiência sólida desde 2017, transformo desafios técnicos em soluções elegantes e escaláveis.',
-    btnExp: 'Ver Experiência',
-    btnContact: 'Falar comigo',
-    connect: 'Conectar',
-    since: 'Desde',
-  },
-  en: {
-    location: 'Cape Verde · Praia',
-    role: 'Computer Systems Engineer',
-    desc: 'Specialist in web development, DevOps and process automation. With solid experience since 2017, I turn technical challenges into elegant and scalable solutions.',
-    btnExp: 'View Experience',
-    btnContact: 'Talk to me',
-    connect: 'Connect',
-    since: 'Since',
-  },
-}
+import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 
 export default function Hero() {
-  const { lang } = useLang()
-  const t = text[lang]
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+
+    const resize = () => {
+      canvas.width = canvas.offsetWidth
+      canvas.height = canvas.offsetHeight
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const particles = Array.from({ length: 50 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      size: Math.random() * 1.4 + 0.4,
+      opacity: Math.random() * 0.35 + 0.08,
+    }))
+
+    let animId
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      particles.forEach((p) => {
+        p.x += p.vx
+        p.y += p.vy
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(200,169,110,${p.opacity})`
+        ctx.fill()
+      })
+      animId = requestAnimationFrame(animate)
+    }
+    animate()
+
+    return () => {
+      cancelAnimationFrame(animId)
+      window.removeEventListener('resize', resize)
+    }
+  }, [])
 
   return (
-    <section
-      id="inicio"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '120px 40px 80px',
-        maxWidth: '1200px',
-        margin: '0 auto',
-        position: 'relative',
-      }}
-    >
-      <div style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr auto', gap: '80px', alignItems: 'center' }}>
+    <section id="home" className="hero-section">
+      {/* Particle Canvas */}
+      <canvas ref={canvasRef} className="hero-canvas" />
 
-        {/* Left — text */}
-        <div>
-          <div className="animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', marginBottom: '28px'
-            }}>
-              <span style={{
-                width: '8px', height: '8px', borderRadius: '50%',
-                background: '#4ade80', display: 'inline-block',
-                boxShadow: '0 0 10px #4ade80',
-                animation: 'pulse-ring 2s ease infinite',
-              }} />
-              <span style={{ color: '#4ade80', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>
-                {t.location}
-              </span>
+      <div className="hero-container">
+        <div className="hero-content">
+          {/* Left side - Text content */}
+          <div className="hero-text">
+            {/* Status badge */}
+            <div className="reveal hero-badge">
+              <span className="hero-dot" />
+              <span className="hero-badge-text">DISPONÍVEL PARA PROJETOS</span>
+            </div>
+
+            {/* Name */}
+            <h1 className="reveal hero-name">
+              Artur<br />
+              <span style={{ color: '#c8a96e' }}>de Pina</span>
+            </h1>
+
+            {/* Title */}
+            <div className="reveal hero-title-row">
+              <div className="hero-title-line" />
+              <p className="hero-title-text">ENGENHEIRO DE SISTEMAS INFORMÁTICOS</p>
+            </div>
+
+            {/* Description */}
+            <p className="reveal hero-desc">
+              Perfil híbrido entre desenvolvimento de software, automação empresarial,
+              DevOps e infraestrutura. Experiência desde 2017 em ambientes corporativos
+              críticos, incluindo o setor bancário em Cabo Verde.
+            </p>
+
+            {/* CTAs */}
+            <div className="reveal hero-ctas">
+              <a href="#experience" className="btn-primary">
+                VER EXPERIÊNCIA
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a href="#contact" className="btn-secondary">CONTACTAR</a>
+            </div>
+
+            {/* Stats */}
+            <div className="reveal hero-stats">
+              {[
+                { num: '8+', label: 'ANOS EXPERIÊNCIA' },
+                { num: '3', label: 'PROJETOS PRÓPRIOS' },
+                { num: 'MSc', label: 'CIBERSEGURANÇA' },
+              ].map((s) => (
+                <div key={s.label} className="hero-stat">
+                  <div className="hero-stat-num">{s.num}</div>
+                  <div className="hero-stat-label">{s.label}</div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <h1
-            className="animate-fade-up"
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(3rem, 6vw, 5.5rem)',
-              fontWeight: '600',
-              lineHeight: 1.05,
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.02em',
-              animationDelay: '0.2s',
-              marginBottom: '12px',
-            }}
-          >
-            Artur<br />
-            <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>de Pina</span>
-          </h1>
-
-          <div
-            className="animate-fade-up"
-            style={{
-              animationDelay: '0.35s',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.8rem',
-              letterSpacing: '0.2em',
-              color: 'var(--text-muted)',
-              textTransform: 'uppercase',
-              marginBottom: '32px',
-            }}
-          >
-            {t.role}
-          </div>
-
-          <p
-            className="animate-fade-up"
-            style={{
-              animationDelay: '0.45s',
-              fontSize: '1.05rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.75,
-              maxWidth: '520px',
-              fontWeight: '300',
-              marginBottom: '48px',
-            }}
-          >
-            {t.desc}
-          </p>
-
-          <div className="animate-fade-up" style={{ animationDelay: '0.55s', display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <a
-              href="#experiencia"
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '10px',
-                background: 'var(--accent)', color: '#0a0a0f',
-                padding: '14px 32px', borderRadius: '100px',
-                fontWeight: '600', fontSize: '0.85rem',
-                textDecoration: 'none', letterSpacing: '0.03em',
-                transition: 'all 0.3s',
-              }}
-              onMouseOver={e => { e.currentTarget.style.background = 'var(--accent-light)'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(200,169,110,0.3)'; }}
-              onMouseOut={e => { e.currentTarget.style.background = 'var(--accent)'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none'; }}
-            >
-              {t.btnExp}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M1 13L13 1M13 1H5M13 1V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </a>
-            <a href="#contacto" className="btn-glow" style={{ textDecoration: 'none' }}>
-              {t.btnContact}
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="animate-fade-up" style={{ animationDelay: '0.65s', display: 'flex', gap: '20px', marginTop: '48px', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
-              {t.connect}
-            </span>
-            <div style={{ width: '40px', height: '1px', background: 'var(--border-strong)' }} />
-            <a href="https://linkedin.com/in/arturbaessapina" target="_blank" rel="noopener noreferrer"
-               style={{ color: 'var(--text-secondary)', transition: 'color 0.2s', display: 'flex' }}
-               onMouseOver={e => e.currentTarget.style.color = 'var(--accent)'}
-               onMouseOut={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-            <a href="mailto:arturbaessa18@gmail.com"
-               style={{ color: 'var(--text-secondary)', transition: 'color 0.2s', display: 'flex' }}
-               onMouseOver={e => e.currentTarget.style.color = 'var(--accent)'}
-               onMouseOut={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-            </a>
-            <a href="tel:9807066"
-               style={{ color: 'var(--text-secondary)', transition: 'color 0.2s', display: 'flex' }}
-               onMouseOver={e => e.currentTarget.style.color = 'var(--accent)'}
-               onMouseOut={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.76-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.41 16z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        {/* Right — Photo */}
-        <div
-          className="animate-scale-in hidden lg:block"
-          style={{ animationDelay: '0.4s' }}
-        >
-          <div style={{ position: 'relative' }}>
-            {/* Decorative ring */}
-            <div style={{
-              position: 'absolute', inset: '-16px',
-              borderRadius: '50%',
-              border: '1px solid var(--border-strong)',
-              animation: 'spin 20s linear infinite',
-            }} />
-            <div style={{
-              position: 'absolute', inset: '-32px',
-              borderRadius: '50%',
-              border: '1px dashed var(--border)',
-              animation: 'spin 30s linear infinite reverse',
-            }} />
-
-            {/* Photo frame */}
-            <div
-              className="animate-float"
-              style={{
-                width: '280px', height: '340px',
-                borderRadius: '20px',
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-strong)',
-                overflow: 'hidden',
-                position: 'relative',
-                boxShadow: '0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,169,110,0.1)',
-              }}
-            >
-              <img
-                src="/foto.jpg"
+          {/* Right side - Photo */}
+          <div className="hero-photo">
+            <div className="hero-photo-frame">
+              <Image
+                src="/foto_1.png"
                 alt="Artur de Pina"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
+                width={400}
+                height={400}
+                priority
+                className="hero-photo-img"
               />
-
-              {/* Bottom tag */}
-              <div style={{
-                position: 'absolute', bottom: 0, left: 0, right: 0,
-                background: 'linear-gradient(to top, rgba(10,10,15,0.95), transparent)',
-                padding: '30px 20px 20px',
-                textAlign: 'center',
-              }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--text-primary)' }}>
-                  Artur de Pina
-                </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--accent)', letterSpacing: '0.15em', marginTop: '4px' }}>
-                  {lang === 'pt' ? 'ENGENHEIRO · 8+ ANOS' : 'ENGINEER · 8+ YEARS'}
-                </div>
-              </div>
-            </div>
-
-            {/* Floating badge */}
-            <div style={{
-              position: 'absolute', top: '-20px', right: '-20px',
-              background: 'var(--bg-card)', border: '1px solid var(--border-strong)',
-              borderRadius: '12px', padding: '10px 16px',
-              display: 'flex', alignItems: 'center', gap: '8px',
-              boxShadow: '0 10px 40px rgba(0,0,0,0.4)',
-              animation: 'float 3s ease-in-out infinite',
-              animationDelay: '0.5s',
-            }}>
-              <span style={{ fontSize: '1.2rem' }}>🚀</span>
-              <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{t.since}</div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--accent)', fontWeight: '600' }}>2017</div>
-              </div>
-            </div>
-
-            <div style={{
-              position: 'absolute', bottom: '-20px', left: '-24px',
-              background: 'var(--bg-card)', border: '1px solid var(--border-strong)',
-              borderRadius: '12px', padding: '10px 16px',
-              display: 'flex', alignItems: 'center', gap: '8px',
-              boxShadow: '0 10px 40px rgba(0,0,0,0.4)',
-              animation: 'float 3.5s ease-in-out infinite',
-            }}>
-              <span style={{ fontSize: '1.2rem' }}>💻</span>
-              <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Stack</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: '500' }}>Full Stack</div>
-              </div>
             </div>
           </div>
         </div>
-
       </div>
 
       {/* Scroll indicator */}
-      <div
-        className="animate-fade-in"
-        style={{
-          position: 'absolute', bottom: '40px', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
-          animationDelay: '1.2s',
-          color: 'var(--text-muted)',
-        }}
-      >
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-          Scroll
-        </span>
-        <div style={{
-          width: '1px', height: '40px',
-          background: 'linear-gradient(to bottom, var(--border-strong), transparent)',
-          animation: 'float 2s ease-in-out infinite',
-        }} />
+      <div className="hero-scroll">
+        <span className="hero-scroll-text">SCROLL</span>
+        <div className="hero-scroll-bar" />
       </div>
 
-      <style jsx>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+        .hero-section {
+          min-height: 100svh;
+          display: flex;
+          align-items: center;
+          position: relative;
+          padding: 0;
+          overflow-x: hidden;
+          overflow-y: auto;
+          background: linear-gradient(135deg, #0d0c0a 0%, #1a1814 100%);
+        }
+        
+        .hero-canvas {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0.3;
+          z-index: 0;
+          pointer-events: none;
+        }
+        
+        .hero-container {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          min-height: 100svh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 80px 40px;
+        }
+        
+        .hero-content {
+          max-width: 1200px;
+          width: 100%;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 60px;
+          align-items: center;
+        }
+        
+        .hero-text {
+          max-width: 600px;
+        }
+        
+        /* Photo Styles */
+        .hero-photo {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        
+        .hero-photo-frame {
+          position: relative;
+          width: 320px;
+          height: 320px;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 3px solid rgba(200,169,110,0.3);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+          transition: all 0.3s ease;
+        }
+        
+        .hero-photo-frame:hover {
+          transform: scale(1.02);
+          border-color: rgba(200,169,110,0.6);
+          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-photo-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        
+        .hero-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 24px;
+          padding: 8px 18px;
+          border: 1px solid rgba(200,169,110,0.4);
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(10px);
+          border-radius: 2px;
+        }
+        
+        .hero-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #c8a96e;
+          display: inline-block;
+          animation: pulse 2s infinite;
+        }
+        
+        .hero-badge-text {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          letter-spacing: 0.15em;
+          color: #c8a96e;
+          font-weight: 500;
+        }
+        
+        .hero-name {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(48px, 8vw, 90px);
+          font-weight: 700;
+          line-height: 1.0;
+          letter-spacing: -0.02em;
+          color: #f0ece4;
+          margin: 0 0 16px;
+          text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-title-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 24px 0 28px;
+          flex-wrap: wrap;
+        }
+        
+        .hero-title-line {
+          width: 40px;
+          height: 1px;
+          background: #c8a96e;
+          flex-shrink: 0;
+        }
+        
+        .hero-title-text {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          letter-spacing: 0.15em;
+          color: #c8a96e;
+          margin: 0;
+          font-weight: 500;
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-desc {
+          font-family: 'Inter', sans-serif;
+          font-size: 15px;
+          line-height: 1.75;
+          color: #e0d8cc;
+          margin: 0 0 40px;
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-ctas {
+          display: flex;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 56px;
+        }
+        
+        .btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 14px 24px;
+          background: #c8a96e;
+          color: #0d0c0a;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          letter-spacing: 0.1em;
+          font-weight: 700;
+          text-decoration: none;
+          border-radius: 2px;
+          transition: all 0.2s;
+        }
+        
+        .btn-primary:hover { 
+          background: #d4b87c;
+          transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          padding: 14px 24px;
+          background: rgba(0, 0, 0, 0.6);
+          backdrop-filter: blur(4px);
+          color: #c8a96e;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          letter-spacing: 0.1em;
+          font-weight: 700;
+          text-decoration: none;
+          border: 1px solid rgba(200,169,110,0.5);
+          border-radius: 2px;
+          transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+          border-color: #c8a96e;
+          background: rgba(200,169,110,0.15);
+          transform: translateY(-2px);
+        }
+        
+        .hero-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1px;
+          background: rgba(200,169,110,0.15);
+          border: 1px solid rgba(200,169,110,0.15);
+          border-radius: 2px;
+          overflow: hidden;
+          max-width: 480px;
+          backdrop-filter: blur(10px);
+        }
+        
+        .hero-stat {
+          padding: 18px 16px;
+          background: rgba(0, 0, 0, 0.7);
+          text-align: center;
+        }
+        
+        .hero-stat-num {
+          font-family: 'Playfair Display', serif;
+          font-size: 28px;
+          font-weight: 700;
+          color: #c8a96e;
+          line-height: 1;
+          margin-bottom: 6px;
+        }
+        
+        .hero-stat-label {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 9px;
+          letter-spacing: 0.1em;
+          color: #c8a96e;
+          opacity: 0.8;
+        }
+        
+        .hero-scroll {
+          position: absolute;
+          bottom: 30px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          z-index: 2;
+        }
+        
+        .hero-scroll-text {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 9px;
+          letter-spacing: 0.15em;
+          color: #c8a96e;
+        }
+        
+        .hero-scroll-bar {
+          width: 1px;
+          height: 40px;
+          background: linear-gradient(to bottom, #c8a96e, transparent);
+          animation: fadeDown 1.5s ease infinite;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+          .hero-container {
+            padding: 60px 24px;
+          }
+          
+          .hero-content {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            text-align: center;
+          }
+          
+          .hero-text {
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+          
+          .hero-title-row {
+            justify-content: center;
+          }
+          
+          .hero-desc {
+            text-align: center;
+          }
+          
+          .hero-ctas {
+            justify-content: center;
+          }
+          
+          .hero-stats {
+            margin: 0 auto;
+          }
+          
+          .hero-photo-frame {
+            width: 240px;
+            height: 240px;
+          }
+        }
+
+        @media (min-width: 769px) and (max-width: 1200px) {
+          .hero-content {
+            gap: 40px;
+          }
+          
+          .hero-photo-frame {
+            width: 280px;
+            height: 280px;
+          }
+        }
+
+        @keyframes pulse { 
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.4; }
+        }
+        
+        @keyframes fadeDown {
+          0% { opacity: 0; transform: translateY(-10px); }
+          50% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(10px); }
         }
       `}</style>
     </section>

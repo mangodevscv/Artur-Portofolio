@@ -1,228 +1,141 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { useLang } from '@/contexts/LanguageContext'
-
-const skillGroups = {
-  pt: [
-    {
-      category: 'Frontend & Backend',
-      icon: '⚡',
-      skills: [
-        { name: 'JavaScript / TypeScript', level: 90 },
-        { name: 'Node.js / Express.js', level: 88 },
-        { name: 'Next.js / React', level: 85 },
-        { name: 'PHP / Laravel', level: 85 },
-        { name: 'C# / ASP.NET', level: 78 },
-      ],
-    },
-    {
-      category: 'DevOps & Infraestrutura',
-      icon: '🛡️',
-      skills: [
-        { name: 'Windows Server', level: 88 },
-        { name: 'Ubuntu / Linux', level: 85 },
-        { name: 'Docker', level: 75 },
-        { name: 'REST API Integration', level: 90 },
-        { name: 'Power Apps / Microsoft 365', level: 80 },
-      ],
-    },
-    {
-      category: 'Bases de Dados',
-      icon: '🗄️',
-      skills: [
-        { name: 'Oracle', level: 82 },
-        { name: 'MySQL', level: 85 },
-        { name: 'PostgreSQL', level: 75 },
-        { name: 'Redis', level: 70 },
-      ],
-    },
-    {
-      category: 'Outras Competências',
-      icon: '🤖',
-      skills: [
-        { name: 'Cibersegurança', level: 80 },
-        { name: 'Machine Learning / IA', level: 68 },
-        { name: 'Scrum / Kanban', level: 85 },
-        { name: 'Processmaker BPM', level: 80 },
-      ],
-    },
-  ],
-  en: [
-    {
-      category: 'Frontend & Backend',
-      icon: '⚡',
-      skills: [
-        { name: 'JavaScript / TypeScript', level: 90 },
-        { name: 'Node.js / Express.js', level: 88 },
-        { name: 'Next.js / React', level: 85 },
-        { name: 'PHP / Laravel', level: 85 },
-        { name: 'C# / ASP.NET', level: 78 },
-      ],
-    },
-    {
-      category: 'DevOps & Infrastructure',
-      icon: '🛡️',
-      skills: [
-        { name: 'Windows Server', level: 88 },
-        { name: 'Ubuntu / Linux', level: 85 },
-        { name: 'Docker', level: 75 },
-        { name: 'REST API Integration', level: 90 },
-        { name: 'Power Apps / Microsoft 365', level: 80 },
-      ],
-    },
-    {
-      category: 'Databases',
-      icon: '🗄️',
-      skills: [
-        { name: 'Oracle', level: 82 },
-        { name: 'MySQL', level: 85 },
-        { name: 'PostgreSQL', level: 75 },
-        { name: 'Redis', level: 70 },
-      ],
-    },
-    {
-      category: 'Other Skills',
-      icon: '🤖',
-      skills: [
-        { name: 'Cybersecurity', level: 80 },
-        { name: 'Machine Learning / AI', level: 68 },
-        { name: 'Scrum / Kanban', level: 85 },
-        { name: 'Processmaker BPM', level: 80 },
-      ],
-    },
-  ],
-}
-
-const ui = {
-  pt: { label: '// 03 competências técnicas', heading: 'Stack & Ferramentas', addTech: 'TECNOLOGIAS ADICIONAIS' },
-  en: { label: '// 03 technical skills', heading: 'Stack & Tools', addTech: 'ADDITIONAL TECHNOLOGIES' },
-}
-
-function SkillBar({ name, level, delay = 0 }) {
-  const barRef = useRef(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && barRef.current) {
-            setTimeout(() => {
-              if (barRef.current) {
-                barRef.current.style.width = `${level}%`
-              }
-            }, delay)
-          }
-        })
-      },
-      { threshold: 0.3 }
-    )
-    if (barRef.current) observer.observe(barRef.current.parentElement)
-    return () => observer.disconnect()
-  }, [level, delay])
-
-  return (
-    <div style={{ marginBottom: '16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-        <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: '400' }}>{name}</span>
-        <span style={{ fontSize: '0.7rem', color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>{level}%</span>
-      </div>
-      <div style={{
-        height: '3px', background: 'var(--border)', borderRadius: '100px', overflow: 'hidden',
-      }}>
-        <div
-          ref={barRef}
-          style={{
-            height: '100%', width: '0%',
-            background: 'linear-gradient(90deg, var(--accent), var(--accent-light))',
-            borderRadius: '100px',
-            transition: `width 1.2s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-            boxShadow: '0 0 10px rgba(200, 169, 110, 0.4)',
-          }}
-        />
-      </div>
-    </div>
-  )
-}
+const skillGroups = [
+  {
+    label: 'Frontend',
+    skills: ['Next.js', 'React', 'JavaScript', 'Power Apps'],
+  },
+  {
+    label: 'Backend',
+    skills: ['Node.js', 'Express.js', 'PHP', 'Laravel', 'C# ASP.NET'],
+  },
+  {
+    label: 'Base de Dados',
+    skills: ['Oracle Database', 'PostgreSQL', 'Redis', 'SQL Avançado'],
+  },
+  {
+    label: 'DevOps & Infra',
+    skills: ['Docker', 'GitHub', 'CI/CD', 'Windows Server', 'Ubuntu Server', 'VPS'],
+  },
+  {
+    label: 'APIs & Integração',
+    skills: ['REST APIs', 'ProcessMaker', 'Automação de Processos', 'Integração de Sistemas'],
+  },
+  {
+    label: 'Especialidades',
+    skills: ['Desenvolvimento Full Stack', 'DevOps', 'Segurança Aplicacional', 'Cibersegurança'],
+  },
+]
 
 export default function Skills() {
-  const { lang } = useLang()
-  const t = ui[lang]
-  const groups = skillGroups[lang]
-
   return (
-    <section
-      id="competencias"
-      style={{ padding: '120px 40px', maxWidth: '1200px', margin: '0 auto' }}
-    >
-      <div className="reveal" style={{ textAlign: 'center', marginBottom: '80px' }}>
-        <span className="section-label">{t.label}</span>
-        <h2 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(2rem, 4vw, 3rem)',
-          fontWeight: '600',
-          color: 'var(--text-primary)',
-          marginTop: '12px',
-          letterSpacing: '-0.02em',
-        }}>
-          {t.heading}
+    <section id="skills" className="section-pad">
+      <div className="reveal" style={{ marginBottom: '48px' }}>
+        <span className="section-label">03 — Competências</span>
+        <h2 className="section-title">
+          Stack técnico &<br />
+          <span style={{ color: '#c8a96e' }}>ferramentas</span>
         </h2>
       </div>
 
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '24px',
-      }}>
-        {groups.map((group, gi) => (
-          <div
-            key={group.category}
-            className="card reveal"
-            style={{ padding: '32px 28px', transitionDelay: `${gi * 0.1}s` }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '28px' }}>
-              <span style={{ fontSize: '1.3rem' }}>{group.icon}</span>
-              <h3 style={{
-                fontSize: '0.85rem',
-                color: 'var(--text-primary)',
-                fontWeight: '600',
-                letterSpacing: '0.02em',
-              }}>
-                {group.category}
-              </h3>
+      <div className="skills-grid reveal">
+        {skillGroups.map((group) => (
+          <div key={group.label} className="skill-group" data-stagger>
+            <div className="skill-group-label">
+              <span className="skill-group-line" />
+              {group.label}
             </div>
-            {group.skills.map((skill, si) => (
-              <SkillBar
-                key={skill.name}
-                name={skill.name}
-                level={skill.level}
-                delay={si * 120}
-              />
-            ))}
+            <div className="skill-tags">
+              {group.skills.map((skill) => (
+                <span key={skill} className="skill-tag">{skill}</span>
+              ))}
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Tech cloud */}
-      <div className="reveal" style={{ marginTop: '60px', textAlign: 'center' }}>
-        <div style={{
-          padding: '40px',
-          border: '1px solid var(--border)',
-          borderRadius: '20px',
-          background: 'var(--bg-card)',
-        }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.2em', marginBottom: '24px' }}>
-            {t.addTech}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
-            {['HTML5', 'CSS3', 'Git', 'VPS Deploy', 'SSH', 'Nginx', 'Processmaker', 'Active Directory', 'VLANS', 'TCP/IP'].map(tech => (
-              <span key={tech} className="skill-tag" style={{ fontSize: '0.75rem', padding: '6px 16px' }}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div className="skills-note reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" strokeWidth="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p className="skills-note-text">
+          Mestrando em <strong style={{ color: '#a08060', fontWeight: 600 }}>Cibersegurança</strong> na
+          Universidade do Mindelo (2025–Atual), reforçando o foco em segurança aplicacional e infraestrutura segura.
+        </p>
       </div>
+
+      <style>{`
+        .skills-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2px;
+          background: rgba(200,169,110,0.08);
+          border: 1px solid rgba(200,169,110,0.1);
+          border-radius: 4px;
+          overflow: hidden;
+          margin-bottom: 24px;
+        }
+        .skill-group {
+          padding: 22px 20px;
+          background: rgba(13,12,10,0.65);
+          transition: background 0.2s;
+        }
+        .skill-group:hover { background: rgba(200,169,110,0.04); }
+        .skill-group-label {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px; letter-spacing: 0.12em;
+          color: #c8a96e; text-transform: uppercase;
+          margin-bottom: 14px;
+          display: flex; align-items: center; gap: 8px;
+        }
+        .skill-group-line {
+          display: inline-block;
+          width: 14px; height: 1px;
+          background: #c8a96e;
+          flex-shrink: 0;
+        }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .skill-tag {
+          padding: 6px 11px;
+          border: 1px solid rgba(200,169,110,0.15);
+          border-radius: 2px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px; color: #a08060;
+          background: rgba(200,169,110,0.04);
+          transition: all 0.15s;
+          cursor: default;
+        }
+        .skill-tag:hover {
+          color: #c8a96e;
+          border-color: rgba(200,169,110,0.35);
+          background: rgba(200,169,110,0.1);
+        }
+        .skills-note {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 18px 20px;
+          border: 1px solid rgba(200,169,110,0.12);
+          border-radius: 4px;
+          background: rgba(200,169,110,0.03);
+        }
+        .skills-note svg { flex-shrink: 0; margin-top: 1px; }
+        .skills-note-text {
+          font-family: 'Inter', sans-serif;
+          font-size: 13px; line-height: 1.65;
+          color: '#706050';
+          color: #706050; margin: 0;
+        }
+
+        @media (min-width: 600px) {
+          .skills-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 960px) {
+          .skills-grid { grid-template-columns: 1fr 1fr 1fr; }
+        }
+      `}</style>
     </section>
   )
 }
