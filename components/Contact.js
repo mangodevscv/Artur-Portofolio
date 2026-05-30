@@ -106,7 +106,7 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="contact-form">
               {[
                 { id: 'name', label: 'Nome', type: 'text', placeholder: 'O seu nome' },
-                { id: 'email', label: 'Email', type: 'email', placeholder: 'email@exemplo.com' },
+                { id: 'email', label: 'Email', type: 'email', placeholder: 'arturbaessa18@gmail.com' },
               ].map((f) => (
                 <div key={f.id} className="form-group">
                   <label htmlFor={f.id} className="form-label">{f.label}</label>
